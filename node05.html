@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NODE 05 // BUFFER_04</title>
+  <style>
+    :root {
+      --bg: #070809;
+      --panel: #0b0d0f;
+      --border: #2c3137;
+      --text: #cfd5dc;
+      --muted: #7c858f;
+      --warn: #e5c07b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      padding: 28px;
+      line-height: 1.65;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .warn { color: var(--warn); }
+    p { margin: 0 0 12px; font-size: 13px; }
+    .coords {
+      margin: 16px 0;
+      padding: 12px 14px;
+      background: #050607;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .foot {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="top">
+      <span>[NODE 05 // BUFFER_04]</span>
+      <span class="warn">STREAM: EjDw4CZxE5M</span>
+    </div>
+    <p>Ключ совпал с идентификатором исходного захвата. В буфере остались только сбои сетчатки, пауки и обрыв на терминале.</p>
+    <p>Других узлов в этом архиве пока нет — фиксация обрывается на метке:</p>
+    <div class="coords">
+      STREAM_ID: EjDw4CZxE5M<br>
+      CUT_AT: 00:09.35<br>
+      STATE: SIGNAL_LOST // NODE_04_CLOSED
+    </div>
+    <p>Фрагмент закрыт. Продолжение появится только если на канале NODE04 выйдет следующий выпуск.</p>
+    <div class="foot">END OF PACKET // ARCHIVE_04</div>
+  </main>
+</body>
+</html>
