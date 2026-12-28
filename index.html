@@ -8,19 +8,19 @@
     :root {
       --bg: #070809;
       --panel: #0b0d0f;
-      --border: #2c3137;
-      --border-hi: #4b545e;
-      --text: #cfd5dc;
-      --muted: #7c858f;
-      --err: #e06c75;
-      --ok: #98c379;
+      --line: #2c3137;
+      --line-hi: #4b545e;
+      --fg: #cfd5dc;
+      --dim: #7c858f;
+      --bad: #e06c75;
+      --good: #98c379;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       min-height: 100%;
       background: var(--bg);
-      color: var(--text);
+      color: var(--fg);
       font-family: "Courier New", monospace;
       display: flex;
       align-items: center;
@@ -41,17 +41,17 @@
         transparent 4px
       );
     }
-    .box {
+    .frame {
       position: relative;
       width: 100%;
       max-width: 460px;
       background: var(--panel);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--line);
       padding: 28px;
       overflow: hidden;
       transition: border-color 0.5s ease, box-shadow 0.6s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .box::before {
+    .frame::before {
       content: "";
       position: absolute;
       left: 0;
@@ -65,66 +65,66 @@
         transparent
       );
       pointer-events: none;
-      animation: scanDrift 7.5s ease-in-out infinite;
+      animation: drift 7.5s ease-in-out infinite;
     }
-    @keyframes scanDrift {
+    @keyframes drift {
       0%   { top: -64px; opacity: 0; }
       15%  { opacity: 1; }
       85%  { opacity: 1; }
       100% { top: 100%; opacity: 0; }
     }
-    .box.soft-err {
+    .frame.err {
       border-color: rgba(224, 108, 117, 0.72);
       box-shadow: 0 0 26px rgba(224, 108, 117, 0.12);
-      animation: softErrWave 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: shiftErr 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .box.soft-ok {
+    .frame.ok {
       border-color: rgba(152, 195, 121, 0.78);
       box-shadow: 0 0 34px rgba(152, 195, 121, 0.16);
-      animation: softOkWave 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pulseOk 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes softErrWave {
+    @keyframes shiftErr {
       0%   { transform: translateX(0); }
       25%  { transform: translateX(-4px); }
       60%  { transform: translateX(3px); }
       100% { transform: translateX(0); }
     }
-    @keyframes softOkWave {
+    @keyframes pulseOk {
       0%   { transform: scale(0.992); }
       55%  { transform: scale(1.008); }
       100% { transform: scale(1); }
     }
-    .hdr {
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 8px;
     }
-    .title { font-size: 16px; letter-spacing: 1px; }
-    .status {
+    .id { font-size: 16px; letter-spacing: 1px; }
+    .state {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--dim);
       transition: color 0.45s ease;
     }
-    .status.err { color: var(--err); }
-    .status.ok { color: var(--ok); }
-    .hint {
+    .state.bad { color: var(--bad); }
+    .state.good { color: var(--good); }
+    .sub {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--dim);
       margin: 0 0 20px;
       line-height: 1.5;
     }
     label {
       display: block;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--dim);
       margin-bottom: 8px;
     }
     input {
       width: 100%;
       background: #050607;
-      border: 1px solid var(--border-hi);
-      color: var(--text);
+      border: 1px solid var(--line-hi);
+      color: var(--fg);
       font: 14px/1.2 "Courier New", monospace;
       padding: 13px 14px;
       outline: none;
@@ -135,13 +135,13 @@
       border-color: #8c96a2;
       box-shadow: 0 0 0 3px rgba(207, 213, 220, 0.06);
     }
-    button, .next-btn {
+    button, .go {
       display: block;
       width: 100%;
       margin-top: 12px;
       background: #191d22;
-      border: 1px solid var(--border-hi);
-      color: var(--text);
+      border: 1px solid var(--line-hi);
+      color: var(--fg);
       font: 13px/1 "Courier New", monospace;
       letter-spacing: 1.5px;
       padding: 13px;
@@ -150,7 +150,7 @@
       text-decoration: none;
       transition: background 0.3s ease, border-color 0.3s ease, opacity 0.4s ease;
     }
-    button:hover, .next-btn:hover {
+    button:hover, .go:hover {
       background: #222830;
       border-color: #77828e;
     }
@@ -158,20 +158,20 @@
       opacity: 0.55;
       cursor: default;
     }
-    .msg {
+    .note {
       min-height: 18px;
       margin-top: 12px;
       font-size: 12px;
-      color: var(--err);
+      color: var(--bad);
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .msg.visible {
+    .note.on {
       opacity: 1;
       transform: translateY(0);
     }
-    .unlocked {
+    .dump {
       max-height: 0;
       opacity: 0;
       overflow: hidden;
@@ -189,128 +189,123 @@
         padding-top 0.6s ease,
         border-color 0.6s ease;
     }
-    .unlocked.active {
+    .dump.open {
       max-height: 240px;
       opacity: 1;
       margin-top: 18px;
       padding-top: 16px;
-      border-top-color: var(--border);
+      border-top-color: var(--line);
       transform: translateY(0);
     }
-    .log-line { color: var(--muted); margin: 4px 0; }
-    .log-line strong { color: var(--text); font-weight: normal; }
+    .row { color: var(--dim); margin: 4px 0; }
+    .row b { color: var(--fg); font-weight: normal; }
   </style>
 </head>
 <body>
-  <main id="box" class="box">
-    <div class="hdr">
-      <div class="title">[NODE 04]</div>
-      <div id="status" class="status">STATUS: LOCKED</div>
+  <main id="panel" class="frame">
+    <div class="top">
+      <div class="id">[NODE 04]</div>
+      <div id="st" class="state">STATUS: LOCKED</div>
     </div>
-    <p class="hint">CAPTURE_REF: UNLISTED_STREAM // MATCH SOURCE IDENTIFIER</p>
+    <p class="sub">CAPTURE_REF: UNLISTED_STREAM // MATCH SOURCE IDENTIFIER</p>
 
-    <form id="form">
-      <label for="key">ENTER KEY</label>
-      <input id="key" name="key" type="text" autocomplete="off" spellcheck="false" placeholder="•••••••••••" required>
-      <button id="verifyBtn" type="submit">VERIFY</button>
+    <form id="f">
+      <label for="k">ENTER KEY</label>
+      <input id="k" name="k" type="text" autocomplete="off" spellcheck="false" placeholder="•••••••••••" required>
+      <button id="btn" type="submit">VERIFY</button>
     </form>
 
-    <div id="msg" class="msg"></div>
+    <div id="err" class="note"></div>
 
-    <section id="unlocked" class="unlocked">
-      <div class="log-line">TRACE: <strong>STREAM_EjDw4CZxE5M_VERIFIED</strong></div>
-      <div class="log-line">SECTOR: <strong>04 // RETINA_BUFFER_DUMPED</strong></div>
-      <div id="redirectLine" class="log-line">ROUTING TO <strong>NODE 05</strong> IN <span id="cd">4</span>s...</div>
-      <a id="nextLink" class="next-btn" href="./node05.html">OPEN NODE 05</a>
+    <section id="out" class="dump">
+      <div class="row">TRACE: <b>STREAM_OK</b></div>
+      <div class="row">SECTOR: <b>04 // RETINA_BUFFER_DUMPED</b></div>
+      <div class="row">ROUTING TO <b>NODE 05</b> IN <span id="t">4</span>s...</div>
+      <a id="link" class="go" href="./node05.html">OPEN NODE 05</a>
     </section>
   </main>
 
   <script>
-    const TARGET_KEY = "EjDw4CZxE5M";
-    const NEXT_URL = "./node05.html";
-    const AUTO_REDIRECT_SEC = 4;
+    const REF = "2ec3a54992d226c611ad66e9d117b8c99bf56bbe344e9695b0843e0847cfb5f7";
+    const HOP = "./node05.html";
+    const DELAY = 4;
 
-    async function sha256Hex(str) {
-      const data = new TextEncoder().encode(str);
-      const buf = await crypto.subtle.digest("SHA-256", data);
-      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    async function h256(s) {
+      const raw = new TextEncoder().encode(s);
+      const buf = await crypto.subtle.digest("SHA-256", raw);
+      return Array.from(new Uint8Array(buf), (x) => x.toString(16).padStart(2, "0")).join("");
     }
 
-    function normalizeKey(v) {
+    function norm(v) {
       return v.trim().toUpperCase();
     }
 
-    const expectedHashPromise = sha256Hex(normalizeKey(TARGET_KEY));
+    const panel = document.getElementById("panel");
+    const f = document.getElementById("f");
+    const k = document.getElementById("k");
+    const btn = document.getElementById("btn");
+    const st = document.getElementById("st");
+    const err = document.getElementById("err");
+    const out = document.getElementById("out");
+    const link = document.getElementById("link");
+    const t = document.getElementById("t");
 
-    const box = document.getElementById("box");
-    const form = document.getElementById("form");
-    const input = document.getElementById("key");
-    const verifyBtn = document.getElementById("verifyBtn");
-    const statusEl = document.getElementById("status");
-    const msgEl = document.getElementById("msg");
-    const unlockedEl = document.getElementById("unlocked");
-    const nextLink = document.getElementById("nextLink");
-    const cdEl = document.getElementById("cd");
+    link.href = HOP;
 
-    nextLink.href = NEXT_URL;
+    let misses = 0;
+    let done = false;
 
-    let fails = 0;
-    let locked = false;
-
-    function triggerAnim(cls) {
-      box.classList.remove("soft-err", "soft-ok");
-      void box.offsetWidth;
-      box.classList.add(cls);
+    function pulse(cls) {
+      panel.classList.remove("err", "ok");
+      void panel.offsetWidth;
+      panel.classList.add(cls);
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (locked) return;
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (done) return;
 
-      const candidate = normalizeKey(input.value);
-      if (!candidate) return;
+      const val = norm(k.value);
+      if (!val) return;
 
-      statusEl.textContent = "STATUS: CHECKING...";
-      statusEl.className = "status";
-      msgEl.classList.remove("visible");
+      st.textContent = "STATUS: CHECKING...";
+      st.className = "state";
+      err.classList.remove("on");
 
-      const [digest, expected] = await Promise.all([
-        sha256Hex(candidate),
-        expectedHashPromise
-      ]);
+      const sum = await h256(val);
 
-      if (digest === expected) {
-        locked = true;
-        fails = 0;
-        triggerAnim("soft-ok");
-        statusEl.textContent = "STATUS: VERIFIED";
-        statusEl.className = "status ok";
-        msgEl.textContent = "";
-        unlockedEl.classList.add("active");
-        input.disabled = true;
-        verifyBtn.disabled = true;
+      if (sum === REF) {
+        done = true;
+        misses = 0;
+        pulse("ok");
+        st.textContent = "STATUS: VERIFIED";
+        st.className = "state good";
+        err.textContent = "";
+        out.classList.add("open");
+        k.disabled = true;
+        btn.disabled = true;
 
-        let left = AUTO_REDIRECT_SEC;
-        cdEl.textContent = left;
-        const timer = setInterval(() => {
-          left -= 1;
-          if (left <= 0) {
-            clearInterval(timer);
-            window.location.href = NEXT_URL;
+        let n = DELAY;
+        t.textContent = n;
+        const id = setInterval(() => {
+          n -= 1;
+          if (n <= 0) {
+            clearInterval(id);
+            location.href = HOP;
           } else {
-            cdEl.textContent = left;
+            t.textContent = n;
           }
         }, 1000);
       } else {
-        fails += 1;
-        triggerAnim("soft-err");
-        statusEl.textContent = fails >= 3 ? "STATUS: SIGNAL_LOST" : "STATUS: DENIED";
-        statusEl.className = "status err";
-        msgEl.textContent = fails >= 3
+        misses += 1;
+        pulse("err");
+        st.textContent = misses >= 3 ? "STATUS: SIGNAL_LOST" : "STATUS: DENIED";
+        st.className = "state bad";
+        err.textContent = misses >= 3
           ? "INVALID KEY // CHECK YOUTUBE WATCH IDENTIFIER"
           : "INVALID KEY";
-        msgEl.classList.add("visible");
-        unlockedEl.classList.remove("active");
+        err.classList.add("on");
+        out.classList.remove("open");
       }
     });
   </script>
